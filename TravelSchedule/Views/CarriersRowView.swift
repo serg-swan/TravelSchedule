@@ -13,17 +13,24 @@ import SwiftUI
 struct CarriersRowView: View {
     // MARK: - Properties
     let carrier: CarrierInfo
+    var onSelect: (() -> Void)? = nil
     
     // MARK: - Body
     var body: some View {
-        VStack(spacing: 18) {
-            headerSection
-            timeSection
+        NavigationLink{
+            CarrierCardView(card: carrier.carrierCard)
+        }label:{
+            
+            
+            VStack(spacing: 18) {
+                headerSection
+                timeSection
+            }
+            .padding(14)
+            .background(Color(.lightGray))
+            .cornerRadius(24)
+            .colorScheme(.light)
         }
-        .padding(14)
-        .background(Color(.lightGray))
-        .cornerRadius(24)
-        .colorScheme(.light)
     }
     
     

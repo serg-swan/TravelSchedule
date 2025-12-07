@@ -11,7 +11,7 @@ import SwiftUI
 
 struct TabBarView: View {
     @State var vm = TravelViewModel()
-    
+    @Bindable var tm = ThemeManager()
     var body: some View {
         TabView {
             StartView(vm: vm)
@@ -19,7 +19,9 @@ struct TabBarView: View {
                     Label("", image: "schedule")
                 }
             
-            SettingView()
+            SettingView(
+                theme: tm
+            )
                 .tabItem {
                     Label("", image: "settingsImage")
                 }

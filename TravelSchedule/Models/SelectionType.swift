@@ -7,9 +7,10 @@
 
 import Foundation
 
-enum SelectionType {
+enum SelectionType: Hashable{
     case fromCity
     case fromStation
     case toCity
     case toStation
+   
 }

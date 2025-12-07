@@ -21,7 +21,7 @@ final class TravelViewModel {
     
     private let allStations = CityMock.cities.flatMap(\.stations)
     
-   
+    var card: CarrierCard = CarrierCardMock.card[0]
     
     var filteredFromCities: [City] {
         filterCities(searchText: from.searchText)

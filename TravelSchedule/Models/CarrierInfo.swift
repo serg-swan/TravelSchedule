@@ -17,7 +17,6 @@ struct CarrierInfo: Identifiable {
     let arrivalTime: String
     let travelDuration: String
     let timeOfDay : TimeOfDay
-  
-    
-    
+    let carrierCard: CarrierCard
+
 }

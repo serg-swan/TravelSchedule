@@ -9,11 +9,14 @@ import SwiftUI
 
 @main
 struct TravelScheduleApp: App {
+    @State private var themeManager = ThemeManager()
     var body: some Scene {
         WindowGroup {
-            TabBarView()
-          //  CityListView()
-           // ContentView()
+            TabBarView(
+                tm : themeManager
+            )
+                .environment(themeManager)
+                .preferredColorScheme(themeManager.isDark ? .dark : .light)
         }
     }
 }
