@@ -8,6 +8,6 @@
 import Foundation
 
 @Observable
-class ThemeManager {
+final class ThemeManager {
     var isDark: Bool = false
 }

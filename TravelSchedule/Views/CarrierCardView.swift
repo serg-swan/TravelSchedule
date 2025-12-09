@@ -39,10 +39,7 @@ struct CarrierCardView: View {
             Spacer()
                 .padding(.top, 12)
                 .padding(.bottom, 12)
-            
         }
-        
-        
         .padding()
         .background(Color(.whiteDay))
         
