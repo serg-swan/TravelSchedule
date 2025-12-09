@@ -13,6 +13,7 @@ struct CarriersListView: View {
     @Bindable var vm: TravelViewModel
     let carriers: [CarrierInfo]
     
+    
     // MARK: - Body
     var body: some View {
         ZStack {
@@ -55,7 +56,11 @@ struct CarriersListView: View {
             } else {
                 LazyVStack(spacing: 8) {
                     ForEach(vm.filteredCarriers(carriers)) { carrier in
-                        CarriersRowView(carrier: carrier)
+                        Button{
+                            
+                        }label:{
+                            CarriersRowView(carrier: carrier)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -108,32 +113,18 @@ struct CarriersListView: View {
     }
 }
 
+
+
 #Preview {
     let vm = TravelViewModel()
     vm.from.selectedCity = "Москва"
     vm.from.selectedStation = "Курский вокзал"
+    
     vm.to.selectedCity = "Санкт-Петербург"
     vm.to.selectedStation = "Московский вокзал"
     
-    return NavigationStack {
-        CarriersListView(vm: vm, carriers: CarrierInfoMock.carriers)
-    }
-}
-
-
-#Preview {
-    let vm = TravelViewModel()
-
-       // Заполняем данные, чтобы в превью всё отображалось
-       vm.from.selectedCity = "Москва"
-       vm.from.selectedStation = "Курский вокзал"
-
-       vm.to.selectedCity = "Санкт-Петербург"
-       vm.to.selectedStation = "Московский вокзал"
-
-       // Используем моковые перевозчики
-       let carriers = CarrierInfoMock.carriers
-
+    let carriers = CarrierInfoMock.carriers
+    
     return NavigationStack {
         CarriersListView(vm: vm, carriers: carriers)
     }
