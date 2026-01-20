@@ -7,12 +7,10 @@
 import SwiftUI
 
 struct StartView: View {
-    @Bindable var vm: TravelViewModel
+    @Bindable var vm: StartViewModel
     @State var storyVM = StoryViewModel( stories: [ Story.story1, Story.story2, Story.story3, Story.story4])
     @State private var path: [SelectionType] = []
     @State private var selectedStory: Story = Story.story1
-    
-    
     var body: some View {
         NavigationStack(path: $path) {
             ZStack {
@@ -24,7 +22,7 @@ struct StartView: View {
                         openStory: {story in
                             selectedStory = story
                             storyVM.isPresentStory = true
-                            
+
                         }
                     )
                     .padding(.bottom, 16)
@@ -73,9 +71,7 @@ struct StartView: View {
                                 .font(.system(size: 17))
                                 .padding(.init(top: 14, leading: 13, bottom: 14, trailing: 16))
                             }
-                            
                         }
-                        
                         .background(.whiteUniversal)
                         .cornerRadius(20)
                         
@@ -96,13 +92,14 @@ struct StartView: View {
                     .cornerRadius(20)
                     .padding()
                     
-                    if  !vm.to.selectedCity.isEmpty &&
-                            !vm.from.selectedCity.isEmpty {
+                    if  !vm.to.code.isEmpty &&
+                            !vm.from.code.isEmpty {
                         NavigationLink {
                             CarriersListView(
-                                vm: vm,
-                                carriers: CarrierInfoMock.carriers,
-                            )
+                                vm: CarriersViewModel(networkClient: self.vm.networkClient,
+                                                      from: self.vm.from,
+                                                      to: self.vm.to)
+                               )
                         } label:{
                             Text ("Найти")
                                 .frame(width: 150, height: 60)
@@ -111,12 +108,9 @@ struct StartView: View {
                         }
                         .background(.blueUniversal)
                         .cornerRadius(16)
-                        
                     }
                     Spacer()
-                    
                 }
-                
                 .colorScheme(.light)
             }
             
@@ -127,8 +121,7 @@ struct StartView: View {
                         selectedCity: $vm.from.selectedCity,
                         searchText: $vm.from.searchText,
                         path: $path,
-                        cities: CityMock.cities
-                        
+                        cities: vm.allCities
                     ) {
                         path.append(.fromStation)
                     }
@@ -137,14 +130,14 @@ struct StartView: View {
                         selectedCity: $vm.to.selectedCity,
                         searchText: $vm.to.searchText,
                         path: $path,
-                        cities: CityMock.cities
-                        
+                        cities: vm.allCities
                     ) {
                         path.append(.toStation)
                     }
                 case .fromStation:
                     StationSelectionView(
                         selectedStation: $vm.from.selectedStation,
+                        codeStation: $vm.from.code,
                         searchText: $vm.from.searchText,
                         stations: vm.filteredFromStations,
                         path: $path
@@ -152,6 +145,7 @@ struct StartView: View {
                 case .toStation:
                     StationSelectionView(
                         selectedStation: $vm.to.selectedStation,
+                        codeStation: $vm.to.code,
                         searchText: $vm.to.searchText,
                         stations: vm.filteredToStations,
                         path: $path
@@ -166,28 +160,8 @@ struct StartView: View {
         }
         
     }
-    
-    
-    private func bindingCity(for type: SelectionType) -> Binding<String> {
-        switch type {
-        case .fromCity: return $vm.from.selectedCity
-        case .toCity: return $vm.to.selectedCity
-        default: return .constant("")
-        }
-    }
-    
-    private func bindingSearch(for type: SelectionType) -> Binding<String> {
-        switch type {
-        case .fromCity: return $vm.from.searchText
-        case .toCity: return $vm.to.searchText
-        default: return .constant("")
-        }
-        
-    }
 }
 
-#Preview {
-    StartView(vm: TravelViewModel(), storyVM: StoryViewModel(stories: [Story.story1, Story.story2, Story.story4, Story.story3]))
-}
+
 
 

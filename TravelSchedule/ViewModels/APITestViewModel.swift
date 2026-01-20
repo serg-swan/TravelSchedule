@@ -41,8 +41,7 @@ final class APITestViewModel {
                     transport: URLSessionTransport()
                 )
                 let service = SchedualBetweenStationsService(
-                    client: client,
-                    apikey: APIKey.apiKey
+                    client: client
                 )
                 print("FetchSchedualBetweenStations...")
                 let schedual = try await service.getSchedualBetweenStations(
@@ -175,14 +174,11 @@ final class APITestViewModel {
                     transport: URLSessionTransport()
                 )
                 let service = AllStationsService(
-                    client: client,
-                    apikey: APIKey.apiKey
+                    client: client
+                   
                 )
                 print("Fetching all stations...")
-                let stations = try await service.getAllStations(
-                    apikey: APIKey.apiKey
-                    
-                )
+                let stations = try await service.getAllStations()
                 print("Successfully fetched stations")
                 print("📊 Loaded \(stations.countries?.count ?? 0) countries")
             } catch {

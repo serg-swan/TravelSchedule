@@ -17,7 +17,7 @@ struct FilterView: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var selectedTimes: [TimeOfDay]
     @Binding var showTransfers: Bool?
-    
+    var onSelect: (() -> Void)? = nil
     // MARK: - Body
     var body: some View {
         VStack(spacing: 36) {
@@ -125,7 +125,7 @@ struct FilterView: View {
             dismiss()
         } label: {
             HStack(spacing: 4) {
-                Text("Уточнить время")
+                Text("Применить")
                     .font(.system(size: 17, weight: .bold))
                     .foregroundColor(.white)
                 

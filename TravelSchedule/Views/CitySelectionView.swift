@@ -51,39 +51,42 @@ struct CitySelectionView: View {
             .cornerRadius(10)
             .padding(.init(top: 0, leading: 16, bottom: 16, trailing: 16))
             
-            
-            ScrollView {
-                if filteredCities.isEmpty && !searchText.isEmpty {
-                    VStack {
-                        Spacer()
-                        Text("Город не найден")
-                            .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.blackDay)
-                            .padding(.init(top: 176, leading: 16, bottom: 176, trailing: 16))
-                    }
-                } else {
-                    LazyVStack(spacing: 0) {
-                        ForEach(filteredCities) { city in
-                            Button {
-                                selectedCity = city.name
-                                onSelect?()
-                                searchText = ""
-                            } label: {
-                                HStack {
-                                    Text(city.name)
-                                        .font(.body)
+            ZStack{
+                ScrollView {
+                    if filteredCities.isEmpty && !searchText.isEmpty {
+                        VStack {
+                            Spacer()
+                            Text("Город не найден")
+                                .font(.system(size: 24, weight: .bold))
+                                .foregroundColor(.blackDay)
+                                .padding(.init(top: 176, leading: 16, bottom: 176, trailing: 16))
+                        }
+                    } else {
+                        LazyVStack(spacing: 0) {
+                            ForEach(filteredCities) { city in
+                                Button {
+                                    selectedCity = city.name
+                                    searchText = ""
+                                    onSelect?()
                                     
-                                    Spacer()
-                                    
-                                    Image(systemName: "chevron.right")
-                                        .foregroundColor(.blackDay)
+                                } label: {
+                                    HStack {
+                                        Text(city.name)
+                                            .font(.body)
+                                        Spacer()
+                                        Image(systemName: "chevron.right")
+                                            .foregroundColor(.blackDay)
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 19)
                                 }
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 19)
+                                .background(.clear)
                             }
-                            .background(.clear)
                         }
                     }
+                }
+                if cities.isEmpty {
+                    ProgressView()
                 }
             }
         }

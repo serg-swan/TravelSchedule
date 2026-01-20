@@ -7,7 +7,7 @@
 
 import Foundation
 import SwiftUI
-
+@MainActor
 @Observable
 final class StoryViewModel {
     
@@ -39,7 +39,9 @@ final class StoryViewModel {
         timer?.invalidate()
         
         timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
-            self?.onTick()
+            Task { @MainActor in
+                   self?.onTick()
+               }
         }
     }
     
@@ -62,12 +64,17 @@ final class StoryViewModel {
     
     // MARK: - Переходы между картинками
     func nextImage() {
-        if currentImageIndex + 1 < currentStory.backgroundImage.count {
-            currentImageIndex += 1
-        } else {
-            nextStory()
+        if currentStory == stories.last && currentImageIndex == currentStory.backgroundImage.count - 1 {
+            isPresentStory = false
         }
-        progress = 0
+            else{
+            
+            if currentImageIndex + 1 < currentStory.backgroundImage.count {
+                currentImageIndex += 1
+            } else {                 nextStory()
+            }
+            progress = 0
+        }
     }
     
     func previousImage() {
@@ -90,7 +97,6 @@ final class StoryViewModel {
     }
     
     func previousStory() {
-        
         currentStoryIndex = (currentStoryIndex - 1 + stories.count) % stories.count
         currentImageIndex = 0
         progress = 0

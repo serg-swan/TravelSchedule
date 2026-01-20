@@ -7,15 +7,13 @@
 
 import Foundation
 
-struct CarrierInfo: Identifiable {
+struct CarrierInfo: Identifiable, Sendable{
     let id = UUID()
-    let name: String
-    let logo: String
-    let transfer: String?
-    let departureDate: String
-    let departureTime: String
-    let arrivalTime: String
-    let travelDuration: String
+    let hasTransfers: Bool
+    let startDate: String
+    let departure: String
+    let arrival: String
+    let duration: String
     let timeOfDay : TimeOfDay
     let carrierCard: CarrierCard
 

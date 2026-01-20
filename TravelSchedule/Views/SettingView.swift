@@ -11,7 +11,6 @@ struct SettingView: View {
     @State private var showAgreement = false
     @Bindable var theme: ThemeManager
     var body: some View {
-       
             ZStack{
                 Color.whiteDay.ignoresSafeArea(.all)
                 VStack{

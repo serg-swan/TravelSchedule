@@ -10,21 +10,34 @@ import SwiftUI
 
 
 struct TabBarView: View {
-    @State var vm = TravelViewModel()
-    @Bindable var tm = ThemeManager()
+    @Bindable var vm: StartViewModel
+    @Bindable var tm: ThemeManager
     var body: some View {
         TabView {
-            StartView(vm: vm)
-                .tabItem {
-                    Label("", image: "schedule")
+            Group{
+                if let error = vm.networkErrorType {
+                    ErrorStateView(type: error)
+                        .tabItem {
+                            Label("", image: "schedule")
+                        }
+                } else {
+                    StartView(vm: vm)
+                        .tabItem {
+                            Label("", image: "schedule")
+                        }
                 }
+            }
             
             SettingView(
                 theme: tm
             )
-                .tabItem {
-                    Label("", image: "settingsImage")
-                }
+            .tabItem {
+                Label("", image: "settingsImage")
+            }
+        }
+        .task {
+            await vm.loadInitialData()
+           
         }
         .overlay(alignment: .bottom) {
             Rectangle()
@@ -34,8 +47,7 @@ struct TabBarView: View {
         }
         .tint(.blackDay)
     }
+   
 }
 
-#Preview {
-    TabBarView()
-}
+

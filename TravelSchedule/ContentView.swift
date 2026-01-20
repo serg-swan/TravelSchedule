@@ -21,12 +21,12 @@ struct ContentView: View {
         .onAppear {
             
             //vm.testFetchStations()
-            //vm.testFetchSchedualBetweenStations()
+          //  vm.testFetchSchedualBetweenStations()
             // vm.testFetchStationSchedule()
             //  vm.testFetchRouteStations()
             //vm.testFetchNearestCity()
-            // vm.testFetchCarrierInfo()
-            // vm.testFetchCopyright()
+           //  vm.testFetchCarrierInfo()
+          //   vm.testFetchCopyright()
             //  vm.testFetchAllStations()
             
         }

@@ -10,57 +10,57 @@ import Foundation
 struct CityMock {
     static let cities: [City] = [
         City(name: "Москва", stations: [
-            Station(name: "Курский вокзал"),
-            Station(name: "Казанский вокзал"),
-            Station(name: "Ленинградский вокзал"),
-            Station(name: "Ярославский вокзал"),
-            Station(name: "Павелецкий вокзал"),
-            Station(name: "Киевский вокзал")
+            CityStation(name: "Курский вокзал", code: ""),
+            CityStation(name: "Казанский вокзал", code: ""),
+            CityStation(name: "Ленинградский вокзал", code: ""),
+            CityStation(name: "Ярославский вокзал", code: ""),
+            CityStation(name: "Павелецкий вокзал", code: ""),
+            CityStation(name: "Киевский вокзал", code: "")
         ]),
         
         City(name: "Санкт-Петербург", stations: [
-            Station(name: "Московский вокзал"),
-            Station(name: "Ладожский вокзал"),
-            Station(name: "Финляндский вокзал"),
-            Station(name: "Балтийский вокзал"),
-            Station(name: "Витебский вокзал"),
-            Station(name: "Станция Сестрорецк")
+            CityStation(name: "Московский вокзал", code: ""),
+            CityStation(name: "Ладожский вокзал", code: ""),
+            CityStation(name: "Финляндский вокзал", code: ""),
+            CityStation(name: "Балтийский вокзал", code: ""),
+            CityStation(name: "Витебский вокзал", code: ""),
+            CityStation(name: "Станция Сестрорецк", code: "")
         ]),
         
         City(name: "Екатеринбург", stations: [
-            Station(name: "Екатеринбург-Пасс."),
-            Station(name: "Станция Шарташ"),
-            Station(name: "Станция Путёвка"),
-            Station(name: "Станция Ельцино"),
-            Station(name: "Станция Палкино"),
-            Station(name: "Станция Гать")
+            CityStation(name: "Екатеринбург-Пасс.", code: ""),
+            CityStation(name: "Станция Шарташ", code: ""),
+            CityStation(name: "Станция Путёвка", code: ""),
+            CityStation(name: "Станция Ельцино", code: ""),
+            CityStation(name: "Станция Палкино", code: ""),
+            CityStation(name: "Станция Гать", code: "")
         ]),
         
         City(name: "Новосибирск", stations: [
-            Station(name: "Новосибирск-Главный"),
-            Station(name: "Станция Речной вокзал"),
-            Station(name: "Станция Заельцовская"),
-            Station(name: "Станция Инская"),
-            Station(name: "Станция Новосибирск-Южный"),
-            Station(name: "Станция Сеятель")
+            CityStation(name: "Новосибирск-Главный", code: ""),
+            CityStation(name: "Станция Речной вокзал", code: ""),
+            CityStation(name: "Станция Заельцовская", code: ""),
+            CityStation(name: "Станция Инская", code: ""),
+            CityStation(name: "Станция Новосибирск-Южный", code: ""),
+            CityStation(name: "Станция Сеятель", code: "")
         ]),
         
         City(name: "Казань", stations: [
-            Station(name: "Казань-Пасс."),
-            Station(name: "Станция Вахитово"),
-            Station(name: "Станция Адмиралтейская"),
-            Station(name: "Станция Караваево"),
-            Station(name: "Станция Лагерная"),
-            Station(name: "Станция Юдино")
+            CityStation(name: "Казань-Пасс.", code: ""),
+            CityStation(name: "Станция Вахитово", code: ""),
+            CityStation(name: "Станция Адмиралтейская", code: ""),
+            CityStation(name: "Станция Караваево", code: ""),
+            CityStation(name: "Станция Лагерная", code: ""),
+            CityStation(name: "Станция Юдино", code: "")
         ]),
         
         City(name: "Краснодар", stations: [
-            Station(name: "Краснодар-1"),
-            Station(name: "Станция Краснодар-Сорт."),
-            Station(name: "Станция Энем"),
-            Station(name: "Станция Марьянская"),
-            Station(name: "Станция Тихорецкая"),
-            Station(name: "Станция Кавказская")
+            CityStation(name: "Краснодар-1", code: ""),
+            CityStation(name: "Станция Краснодар-Сорт.", code: ""),
+            CityStation(name: "Станция Энем", code: ""),
+            CityStation(name: "Станция Марьянская", code: ""),
+            CityStation(name: "Станция Тихорецкая", code: ""),
+            CityStation(name: "Станция Кавказская", code: "")
         ])
     ]
     
