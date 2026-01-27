@@ -9,12 +9,13 @@ import SwiftUI
 
 struct StationSelectionView: View {
     @Binding var selectedStation: String
+    @Binding var codeStation: String
     @Binding var searchText: String
-    let stations: [Station]
+    let stations: [CityStation]
     @Binding var path: [SelectionType]
     @FocusState private var isSearchFieldFocused: Bool
     
-    private var filteredStations: [Station] {
+    private var filteredStations: [CityStation] {
         if searchText.isEmpty { return stations }
         return stations.filter { $0.name.lowercased().contains(searchText.lowercased()) }
     }
@@ -45,7 +46,7 @@ struct StationSelectionView: View {
             .background(Color.gray.opacity(0.1))
             .cornerRadius(10)
             .padding(.init(top: 0, leading: 16, bottom: 16, trailing: 16))
-            
+          
             ScrollView {
                 if filteredStations.isEmpty && !searchText.isEmpty {
                     VStack {
@@ -68,8 +69,10 @@ struct StationSelectionView: View {
                             .padding(.horizontal, 16)
                             .padding(.vertical, 19)
                             .background(Color.clear)
+                            .contentShape(Rectangle())
                             .onTapGesture {
                                 selectedStation = station.name
+                                codeStation = station.code
                                 searchText = ""
                                 if !path.isEmpty {
                                     path.removeAll()
@@ -99,19 +102,21 @@ struct StationSelectionView: View {
 
     #Preview {
         @Previewable @State var selectedStation: String = ""
+        @Previewable @State var codeStation: String = ""
         @Previewable @State var searchText: String = ""
         @Previewable @State var path: [SelectionType] = [.fromStation]
 
-        let mockStations: [Station] = [
-            Station(name: "Курский вокзал"),
-            Station(name: "Казанский вокзал"),
-            Station(name: "Ленинградский вокзал"),
-            Station(name: "Ярославский вокзал")
+        let mockStations: [CityStation] = [
+            CityStation(name: "Курский вокзал", code: ""),
+            CityStation(name: "Казанский вокзал", code: ""),
+            CityStation(name: "Ленинградский вокзал", code: ""),
+            CityStation(name: "Ярославский вокзал", code: "")
         ]
 
         return NavigationStack(path: $path) {
             StationSelectionView(
                 selectedStation: $selectedStation,
+                codeStation: $codeStation,
                 searchText: $searchText,
                 stations: mockStations,
                 path: $path

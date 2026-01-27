@@ -10,20 +10,29 @@ import SwiftUI
 struct CarriersListView: View {
     // MARK: - Properties
     @Environment(\.dismiss) private var dismiss
-    @Bindable var vm: TravelViewModel
-    let carriers: [CarrierInfo]
-    
-    
+    @State private var vm: CarriersViewModel
+  
+    init(vm: CarriersViewModel) {
+           _vm = State(initialValue: vm)
+          }
+   
     // MARK: - Body
     var body: some View {
         ZStack {
             VStack {
                 titleView
-                carriersList
+                if let error = vm.networkErrorType {
+                    ErrorStateView(type: error)
+                }else{
+                    carriersList
+                }
             }
             
             bottomFilterButton
                 .padding()
+        }
+        .task {
+          await vm.loadCarriers()
         }
         .background(Color(.whiteDay))
         .navigationBarBackButtonHidden(true)
@@ -39,10 +48,7 @@ struct CarriersListView: View {
     
     // MARK: - Title View
     private var titleView: some View {
-        let from = "\(vm.from.selectedCity) (\(vm.from.selectedStation))"
-        let to   = "\(vm.to.selectedCity) (\(vm.to.selectedStation))"
-        
-        return Text("\(from) — \(to)")
+        Text(vm.titleText)
             .padding(.horizontal, 16)
             .font(.system(size: 24, weight: .bold))
     }
@@ -51,11 +57,11 @@ struct CarriersListView: View {
     // MARK: - Carriers List
     private var carriersList: some View {
         ScrollView(showsIndicators: false) {
-            if vm.filteredCarriers(carriers).isEmpty {
+            if vm.filteredCarriers().isEmpty {
                 emptyPlaceholder
             } else {
                 LazyVStack(spacing: 8) {
-                    ForEach(vm.filteredCarriers(carriers)) { carrier in
+                    ForEach(vm.filteredCarriers()) { carrier in
                         Button{
                             
                         }label:{
@@ -115,17 +121,3 @@ struct CarriersListView: View {
 
 
 
-#Preview {
-    let vm = TravelViewModel()
-    vm.from.selectedCity = "Москва"
-    vm.from.selectedStation = "Курский вокзал"
-    
-    vm.to.selectedCity = "Санкт-Петербург"
-    vm.to.selectedStation = "Московский вокзал"
-    
-    let carriers = CarrierInfoMock.carriers
-    
-    return NavigationStack {
-        CarriersListView(vm: vm, carriers: carriers)
-    }
-}

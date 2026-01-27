@@ -7,12 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E804286F2F102A700062BB69 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E804286E2F102A700062BB69 /* NetworkClient.swift */; };
+		E80428DB2F1AC4440062BB69 /* CarriersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80428DA2F1AC4440062BB69 /* CarriersViewModel.swift */; };
+		E80429302F1BB4D70062BB69 /* NetworkErrorMaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E804292F2F1BB4D70062BB69 /* NetworkErrorMaper.swift */; };
+		E80429342F1BF3730062BB69 /* AppLaunchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80429332F1BF3730062BB69 /* AppLaunchModel.swift */; };
+		E80429532F1D34760062BB69 /* ExtensionDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80429522F1D34760062BB69 /* ExtensionDate.swift */; };
+		E80429942F1EB9670062BB69 /* ExtensionShemasSegment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80429932F1EB9670062BB69 /* ExtensionShemasSegment.swift */; };
+		E80429B12F1ED5080062BB69 /* DateFormatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80429B02F1ED5080062BB69 /* DateFormatters.swift */; };
 		E82FE05F2EB9FEE300B912A7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E82FE05E2EB9FEE300B912A7 /* LaunchScreen.storyboard */; };
 		E83FD74E2EA96C470061538A /* openapi.yaml in Resources */ = {isa = PBXBuildFile; fileRef = E83FD74D2EA96C470061538A /* openapi.yaml */; };
 		E83FD7982EA9751A0061538A /* OpenAPIURLSession in Frameworks */ = {isa = PBXBuildFile; productRef = E83FD7972EA9751A0061538A /* OpenAPIURLSession */; };
 		E83FD79B2EA975220061538A /* OpenAPIRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = E83FD79A2EA975220061538A /* OpenAPIRuntime */; };
 		E83FD7AB2EA977080061538A /* openapi-generator-config.yaml in Resources */ = {isa = PBXBuildFile; fileRef = E83FD7AA2EA9767A0061538A /* openapi-generator-config.yaml */; };
-		E83FEFDE2EC27AE4005E4346 /* TravelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83FEFDD2EC27AE4005E4346 /* TravelViewModel.swift */; };
+		E83FEFDE2EC27AE4005E4346 /* StartViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83FEFDD2EC27AE4005E4346 /* StartViewModel.swift */; };
 		E83FF0172EC517DC005E4346 /* CarriersListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83FF0162EC517DC005E4346 /* CarriersListView.swift */; };
 		E83FF01A2EC5188C005E4346 /* CarriersRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83FF0192EC5188C005E4346 /* CarriersRowView.swift */; };
 		E87258682EC8946800EE0194 /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87258672EC8946800EE0194 /* FilterView.swift */; };
@@ -22,7 +29,7 @@
 		E87259282ED1C83A00EE0194 /* APITestViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87259272ED1C83A00EE0194 /* APITestViewModel.swift */; };
 		E872592E2ED4EC8000EE0194 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = E872592D2ED4EC8000EE0194 /* City.swift */; };
 		E872593D2ED4ECC700EE0194 /* CarrierInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E872593C2ED4ECC700EE0194 /* CarrierInfo.swift */; };
-		E87259412ED4ECE700EE0194 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87259402ED4ECE700EE0194 /* Station.swift */; };
+		E87259412ED4ECE700EE0194 /* CityStation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87259402ED4ECE700EE0194 /* CityStation.swift */; };
 		E87259452ED4ED0600EE0194 /* TimeOfDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87259442ED4ED0500EE0194 /* TimeOfDay.swift */; };
 		E87259492ED4ED4B00EE0194 /* SelectionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87259482ED4ED4B00EE0194 /* SelectionType.swift */; };
 		E872594D2ED4ED7600EE0194 /* CarrierInfoMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = E872594C2ED4ED7600EE0194 /* CarrierInfoMock.swift */; };
@@ -60,11 +67,18 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E804286E2F102A700062BB69 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
+		E80428DA2F1AC4440062BB69 /* CarriersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarriersViewModel.swift; sourceTree = "<group>"; };
+		E804292F2F1BB4D70062BB69 /* NetworkErrorMaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkErrorMaper.swift; sourceTree = "<group>"; };
+		E80429332F1BF3730062BB69 /* AppLaunchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchModel.swift; sourceTree = "<group>"; };
+		E80429522F1D34760062BB69 /* ExtensionDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDate.swift; sourceTree = "<group>"; };
+		E80429932F1EB9670062BB69 /* ExtensionShemasSegment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionShemasSegment.swift; sourceTree = "<group>"; };
+		E80429B02F1ED5080062BB69 /* DateFormatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatters.swift; sourceTree = "<group>"; };
 		E82FE05E2EB9FEE300B912A7 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		E83FD6FB2EA80EB40061538A /* TravelSchedule.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TravelSchedule.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E83FD74D2EA96C470061538A /* openapi.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = openapi.yaml; sourceTree = "<group>"; };
 		E83FD7AA2EA9767A0061538A /* openapi-generator-config.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "openapi-generator-config.yaml"; sourceTree = "<group>"; };
-		E83FEFDD2EC27AE4005E4346 /* TravelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelViewModel.swift; sourceTree = "<group>"; };
+		E83FEFDD2EC27AE4005E4346 /* StartViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartViewModel.swift; sourceTree = "<group>"; };
 		E83FF0162EC517DC005E4346 /* CarriersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarriersListView.swift; sourceTree = "<group>"; };
 		E83FF0192EC5188C005E4346 /* CarriersRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarriersRowView.swift; sourceTree = "<group>"; };
 		E87258672EC8946800EE0194 /* FilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
@@ -74,7 +88,7 @@
 		E87259272ED1C83A00EE0194 /* APITestViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APITestViewModel.swift; sourceTree = "<group>"; };
 		E872592D2ED4EC8000EE0194 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
 		E872593C2ED4ECC700EE0194 /* CarrierInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarrierInfo.swift; sourceTree = "<group>"; };
-		E87259402ED4ECE700EE0194 /* Station.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
+		E87259402ED4ECE700EE0194 /* CityStation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStation.swift; sourceTree = "<group>"; };
 		E87259442ED4ED0500EE0194 /* TimeOfDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeOfDay.swift; sourceTree = "<group>"; };
 		E87259482ED4ED4B00EE0194 /* SelectionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionType.swift; sourceTree = "<group>"; };
 		E872594C2ED4ED7600EE0194 /* CarrierInfoMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarrierInfoMock.swift; sourceTree = "<group>"; };
@@ -125,6 +139,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E804287D2F12A21B0062BB69 /* NetworkClient */ = {
+			isa = PBXGroup;
+			children = (
+				E804286E2F102A700062BB69 /* NetworkClient.swift */,
+				E804292F2F1BB4D70062BB69 /* NetworkErrorMaper.swift */,
+			);
+			path = NetworkClient;
+			sourceTree = "<group>";
+		};
 		E83FD6F22EA80EB40061538A = {
 			isa = PBXGroup;
 			children = (
@@ -167,7 +190,8 @@
 			isa = PBXGroup;
 			children = (
 				E87259272ED1C83A00EE0194 /* APITestViewModel.swift */,
-				E83FEFDD2EC27AE4005E4346 /* TravelViewModel.swift */,
+				E83FEFDD2EC27AE4005E4346 /* StartViewModel.swift */,
+				E80428DA2F1AC4440062BB69 /* CarriersViewModel.swift */,
 				E8725AD42EDCA23900EE0194 /* StoryViewModel.swift */,
 				E8725BF92EE60B8F00EE0194 /* ThemeManager.swift */,
 			);
@@ -178,12 +202,13 @@
 			isa = PBXGroup;
 			children = (
 				E872592D2ED4EC8000EE0194 /* City.swift */,
+				E87259402ED4ECE700EE0194 /* CityStation.swift */,
 				E872593C2ED4ECC700EE0194 /* CarrierInfo.swift */,
 				E87259162ED1B37800EE0194 /* ErrorStateType.swift */,
 				E87259892ED4F12300EE0194 /* CitySelection.swift */,
+				E80429B02F1ED5080062BB69 /* DateFormatters.swift */,
 				E8725BB62EE2258F00EE0194 /* CarrierCard.swift */,
 				E87259482ED4ED4B00EE0194 /* SelectionType.swift */,
-				E87259402ED4ECE700EE0194 /* Station.swift */,
 				E87259442ED4ED0500EE0194 /* TimeOfDay.swift */,
 			);
 			path = Models;
@@ -193,14 +218,14 @@
 			isa = PBXGroup;
 			children = (
 				E87259BF2EDB7ABF00EE0194 /* Stories */,
-				E87258CC2ECD085900EE0194 /* StationSelectionView.swift */,
 				E87307732EC0FF9E00501B95 /* TabBarView.swift */,
-				E87258C72ECCFE9C00EE0194 /* CitySelectionView.swift */,
+				E87259742ED4EFF100EE0194 /* StartView.swift */,
 				E872596A2ED4EF7300EE0194 /* SettingView.swift */,
+				E87258C72ECCFE9C00EE0194 /* CitySelectionView.swift */,
+				E87258CC2ECD085900EE0194 /* StationSelectionView.swift */,
+				E83FF0162EC517DC005E4346 /* CarriersListView.swift */,
 				E8725C132EE6130000EE0194 /* UserAgreementView.swift */,
 				E8725B802EE210DC00EE0194 /* CarrierCardView.swift */,
-				E87259742ED4EFF100EE0194 /* StartView.swift */,
-				E83FF0162EC517DC005E4346 /* CarriersListView.swift */,
 				E83FF0192EC5188C005E4346 /* CarriersRowView.swift */,
 				E87258672EC8946800EE0194 /* FilterView.swift */,
 				E87307722EC0FF9E00501B95 /* ErrorStateView.swift */,
@@ -224,6 +249,8 @@
 			isa = PBXGroup;
 			children = (
 				E872597B2ED4F03200EE0194 /* ViewAppBackground.swift */,
+				E80429522F1D34760062BB69 /* ExtensionDate.swift */,
+				E80429932F1EB9670062BB69 /* ExtensionShemasSegment.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -246,6 +273,7 @@
 		E873076A2EC0FF9E00501B95 /* APIKey */ = {
 			isa = PBXGroup;
 			children = (
+				E873076B2EC0FF9E00501B95 /* APIKey.swift */,
 			);
 			path = APIKey;
 			sourceTree = "<group>";
@@ -253,14 +281,15 @@
 		E87307752EC0FF9E00501B95 /* TravelSchedule */ = {
 			isa = PBXGroup;
 			children = (
+				E873076C2EC0FF9E00501B95 /* Assets.xcassets */,
+				E873076F2EC0FF9E00501B95 /* Info.plist */,
 				E87307692EC0FF9E00501B95 /* Servises */,
 				E873076A2EC0FF9E00501B95 /* APIKey */,
-				E873076B2EC0FF9E00501B95 /* APIKey.swift */,
-				E873076C2EC0FF9E00501B95 /* Assets.xcassets */,
-				E873076E2EC0FF9E00501B95 /* ContentView.swift */,
-				E873076F2EC0FF9E00501B95 /* Info.plist */,
-				E87307742EC0FF9E00501B95 /* TravelScheduleApp.swift */,
 				E87259F52EDB83AE00EE0194 /* Extension */,
+				E873076E2EC0FF9E00501B95 /* ContentView.swift */,
+				E87307742EC0FF9E00501B95 /* TravelScheduleApp.swift */,
+				E80429332F1BF3730062BB69 /* AppLaunchModel.swift */,
+				E804287D2F12A21B0062BB69 /* NetworkClient */,
 				E87259832ED4F0C800EE0194 /* ViewModels */,
 				E872599B2ED4F46200EE0194 /* Views */,
 				E87259932ED4F3A400EE0194 /* Models */,
@@ -367,20 +396,24 @@
 				E87259D22EDB7D7800EE0194 /* CloseButton.swift in Sources */,
 				E873077C2EC0FF9E00501B95 /* NearestStationsService.swift.swift in Sources */,
 				E873077D2EC0FF9E00501B95 /* RouteStationsService.swift in Sources */,
+				E80429342F1BF3730062BB69 /* AppLaunchModel.swift in Sources */,
 				E8725A382EDBA28400EE0194 /* StoryContentView.swift in Sources */,
 				E872597C2ED4F03200EE0194 /* ViewAppBackground.swift in Sources */,
 				E87258682EC8946800EE0194 /* FilterView.swift in Sources */,
-				E83FEFDE2EC27AE4005E4346 /* TravelViewModel.swift in Sources */,
+				E80429B12F1ED5080062BB69 /* DateFormatters.swift in Sources */,
+				E83FEFDE2EC27AE4005E4346 /* StartViewModel.swift in Sources */,
 				E87259492ED4ED4B00EE0194 /* SelectionType.swift in Sources */,
 				E8725AC32EDC99AD00EE0194 /* StoryTable.swift in Sources */,
 				E87259D92EDB805F00EE0194 /* ProgressBar.swift in Sources */,
 				E873077E2EC0FF9E00501B95 /* SchedualBetweenStationsService.swift in Sources */,
 				E872598A2ED4F12300EE0194 /* CitySelection.swift in Sources */,
 				E873077F2EC0FF9E00501B95 /* StationScheduleService.swift in Sources */,
-				E87259412ED4ECE700EE0194 /* Station.swift in Sources */,
+				E87259412ED4ECE700EE0194 /* CityStation.swift in Sources */,
 				E8725A162EDB852500EE0194 /* StoryView.swift in Sources */,
 				E87259172ED1B37800EE0194 /* ErrorStateType.swift in Sources */,
+				E80428DB2F1AC4440062BB69 /* CarriersViewModel.swift in Sources */,
 				E87307802EC0FF9E00501B95 /* APIKey.swift in Sources */,
+				E80429302F1BB4D70062BB69 /* NetworkErrorMaper.swift in Sources */,
 				E8725BBB2EE227E800EE0194 /* CarrierCardMock.swift in Sources */,
 				E872594D2ED4ED7600EE0194 /* CarrierInfoMock.swift in Sources */,
 				E87307822EC0FF9E00501B95 /* ContentView.swift in Sources */,
@@ -388,7 +421,9 @@
 				E87307832EC0FF9E00501B95 /* CityMock.swift in Sources */,
 				E87307852EC0FF9E00501B95 /* ErrorStateView.swift in Sources */,
 				E87259752ED4EFF100EE0194 /* StartView.swift in Sources */,
+				E80429942F1EB9670062BB69 /* ExtensionShemasSegment.swift in Sources */,
 				E872593D2ED4ECC700EE0194 /* CarrierInfo.swift in Sources */,
+				E80429532F1D34760062BB69 /* ExtensionDate.swift in Sources */,
 				E83FF01A2EC5188C005E4346 /* CarriersRowView.swift in Sources */,
 				E83FF0172EC517DC005E4346 /* CarriersListView.swift in Sources */,
 				E87307862EC0FF9E00501B95 /* TabBarView.swift in Sources */,
@@ -396,6 +431,7 @@
 				E87258C82ECCFE9C00EE0194 /* CitySelectionView.swift in Sources */,
 				E8725BB72EE2258F00EE0194 /* CarrierCard.swift in Sources */,
 				E87258CD2ECD085900EE0194 /* StationSelectionView.swift in Sources */,
+				E804286F2F102A700062BB69 /* NetworkClient.swift in Sources */,
 				E8725AD52EDCA23900EE0194 /* StoryViewModel.swift in Sources */,
 				E87259282ED1C83A00EE0194 /* APITestViewModel.swift in Sources */,
 				E87259C72EDB7AFA00EE0194 /* Story.swift in Sources */,
@@ -474,6 +510,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
 			};
 			name = Debug;
 		};
@@ -531,6 +568,7 @@
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

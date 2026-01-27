@@ -6,7 +6,8 @@
 //
 
   struct CitySelection {
-        var selectedCity: String = ""
-        var selectedStation: String = ""
-        var searchText: String = ""
+        var selectedCity: String
+        var selectedStation: String
+        var searchText: String
+        var code: String
     }

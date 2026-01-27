@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ErrorStateType {
+enum ErrorStateType: Error {
     case noInternet
     case serverError
 

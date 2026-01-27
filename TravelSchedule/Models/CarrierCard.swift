@@ -6,10 +6,10 @@
 //
 
 import Foundation
-struct CarrierCard: Identifiable {
+struct CarrierCard: Identifiable , Sendable{
     let id: UUID = UUID()
     let name: String
-    let image: String
+    let logo: String
     let email: String
     let phone: String
 }

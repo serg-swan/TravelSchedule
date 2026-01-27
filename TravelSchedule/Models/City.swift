@@ -7,8 +7,8 @@
 
 import Foundation
 
-struct City: Identifiable {
+struct City: Identifiable, Sendable{
     let id = UUID()
     let name: String
-    let stations: [Station]
+    let stations: [CityStation]
 }

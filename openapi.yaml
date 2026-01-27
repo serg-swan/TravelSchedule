@@ -473,47 +473,47 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Segment'
-        interval_segments:
-          type: array
-          description: Список интервальных рейсов, движение по которым идет регулярно, но без определенного расписания.
-          items:
-            type: object
-            properties:
-              from:
-                $ref: '#/components/schemas/Station'
-              to:
-                $ref: '#/components/schemas/Station'
-              thread:
-                $ref: '#/components/schemas/Thread'
-              interval:
-                type: object
-                properties:
-                  density:
-                    type: string
-                    description: Периодичность рейсов, например, "автобус раз в 10-15 минут".
-                  begin_time:
-                    type: string
-                    format: date-time
-                    description: Время начала движения по нитке.
-                  end_time:
-                    type: string
-                    format: date-time
-                    description: Время окончания движения по нитке.
-              duration:
-                type: integer
-                description: Длительность рейса в секундах.
-              has_transfers:
-                type: boolean
-                description: Признак наличия пересадок по маршруту.
-              tickets_info:
-                $ref: '#/components/schemas/TicketsInfo'
+#        interval_segments:
+#          type: array
+#          description: Список интервальных рейсов, движение по которым идет регулярно, но без определенного расписания.
+#          items:
+#            type: object
+#            properties:
+#              from:
+#                $ref: '#/components/schemas/Station'
+#              to:
+#                $ref: '#/components/schemas/Station'
+#              thread:
+#                $ref: '#/components/schemas/Thread'
+#              interval:
+#                type: object
+#                properties:
+#                  density:
+#                    type: string
+#                    description: Периодичность рейсов, например, "автобус раз в 10-15 минут".
+#                  begin_time:
+#                    type: string
+#                    format: date-time
+#                    description: Время начала движения по нитке.
+#                  end_time:
+#                    type: string
+#                    format: date-time
+#                    description: Время окончания движения по нитке.
+#              duration:
+#                type: integer
+#                description: Длительность рейса в секундах.
+#              has_transfers:
+#                type: boolean
+#                description: Признак наличия пересадок по маршруту.
+#              tickets_info:
+#                $ref: '#/components/schemas/TicketsInfo'
     Segment:
       type: object
       properties:
-        from:
-          $ref: '#/components/schemas/Station'
-        to:
-          $ref: '#/components/schemas/Station'
+#        from:
+#          $ref: '#/components/schemas/Station'
+#        to:
+#          $ref: '#/components/schemas/Station'
         departure:
           type: string
           format: time
@@ -524,11 +524,14 @@ components:
           description: Время прибытия
         thread:
           $ref: '#/components/schemas/Thread'
-        tickets_info:
-          $ref: '#/components/schemas/TicketsInfo'
+#        tickets_info:
+#          $ref: '#/components/schemas/TicketsInfo'
         duration:
           type: integer
           description: Длительность рейса в секундах
+        has_transfers:       
+          type: boolean
+          description: Признак наличия пересадок по ходу рейса.
         start_date:
           type: string
           format: date
@@ -648,66 +651,66 @@ components:
     Thread:
       type: object
       properties:
-        uid:
-          type: string
-        title:
-          type: string
-        number:
-          type: string
+#        uid:
+#          type: string
+#        title:
+#          type: string
+#        number:
+#          type: string
         carrier:
           $ref: '#/components/schemas/Carrier'
-        transport_type:
-          type: string
-        vehicle:
-          type: string
-        start_time:
-          type: string
-          format: time
-        days:
-          type: string
-        interval:
-          $ref: '#/components/schemas/Interval'
+#        transport_type:
+#          type: string
+#        vehicle:
+#          type: string
+#        start_time:
+#          type: string
+#          format: time
+#        days:
+#          type: string
+#        interval:
+#          $ref: '#/components/schemas/Interval'
     Carrier:
       type: object
       properties:
-        code:
-          type: integer
-          description: Код перевозчика в системе Яндекс Расписаний
-        contacts:
-          type: string
-          description: Контактная информация
-        url:
-          type: string
-          description: Ссылка на сайт перевозчика
+#        code:
+#          type: integer
+#          description: Код перевозчика в системе Яндекс Расписаний
+#        contacts:
+#          type: string
+#          description: Контактная информация
+#        url:
+#          type: string
+#          description: Ссылка на сайт перевозчика
         title:
           type: string
           description: Название перевозчика
         phone:
           type: string
           description: Контактный телефон перевозчика
-        offices:
-          type: array
-        address:
-          type: string
-          description: Адрес перевозчика
+#        offices:
+#          type: array
+#        address:
+#          type: string
+#          description: Адрес перевозчика
         logo:
           type: string
           description: Ссылка на логотип перевозчика
         email:
           type: string
           description: Электронная почта перевозчика
-        codes:
-          type: object
-          properties:
-            icao:
-              type: string
-              description: Код перевозчика в системе ICAO
-            sirena:
-              type: string
-              description: Код перевозчика в системе Sirena
-            iata:
-              type: string
-              description: Код перевозчика в системе IATA
+#        codes:
+#          type: object
+#          properties:
+#            icao:
+#              type: string
+#              description: Код перевозчика в системе ICAO
+#            sirena:
+#              type: string
+#              description: Код перевозчика в системе Sirena
+#            iata:
+#              type: string
+#              description: Код перевозчика в системе IATA
     TicketsInfo:
       type: object
       properties:

@@ -11,20 +11,19 @@ import OpenAPIURLSession
 
 typealias AllStations = Components.Schemas.AllStationsResponse
 
-protocol AllStationsServiceProtocol {
-    func getAllStations(apikey: String) async throws -> AllStations
+protocol AllStationsServiceProtocol: Sendable {
+    func getAllStations() async throws -> AllStations
 }
 
-final class AllStationsService: AllStationsServiceProtocol {
+final class AllStationsService: AllStationsServiceProtocol , Sendable{
     private let client: Client
-    private let apikey: String
+    private let apikey: String = APIKey.apiKey
     
-    init(client: Client, apikey: String) {
+    init(client: Client) {
         self.client = client
-        self.apikey = apikey
     }
     
-    func getAllStations(apikey: String) async throws -> AllStations {
+    func getAllStations() async throws -> AllStations {
        let response = try await client.getAllStations(query: .init(apikey: apikey))
 
         let responseBody = try response.ok.body.html
