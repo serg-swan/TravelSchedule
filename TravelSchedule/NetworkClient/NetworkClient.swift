@@ -25,43 +25,28 @@ actor NetworkClient {
         let service: AllStationsServiceProtocol = await AllStationsService(client: client)
         let response = try await service.getAllStations()
         
-        var cities: [City] = []
-        
-        for country in response.countries ?? [] {
-            for region in country.regions ?? [] {
-                for settlement in region.settlements ?? [] {
-                    
-                    let cityName =
-                    settlement.title ?? region.title
-                    
-                    guard let cityName, !cityName.isEmpty else { continue }
-                    
-                    let stations = (settlement.stations ?? []).compactMap { station -> CityStation? in
-                        let name =
-                        station.title ??
-                        station.popular_title ??
-                        station.short_title
+        let cities: [City] =
+        (response.countries ?? [])
+            .flatMap { country in
+                (country.regions ?? []).flatMap { region in
+                    (region.settlements ?? []).compactMap { settlement in
                         
-                        let code =
-                        station.code ??
-                        station.codes?.yandex_code
+                        guard let cityName = settlement.title ?? region.title , !cityName.isEmpty else { return nil }
                         
-                        guard
-                            let name, !name.isEmpty,
-                            let code, !code.isEmpty
-                        else { return nil }
-                        
-                        return CityStation(name: name, code: code)
-                    }
-                    
-                    if !stations.isEmpty {
-                        cities.append(
-                            City(name: cityName, stations: stations)
-                        )
+                        let stations: [CityStation] = (settlement.stations ?? []).compactMap { station in
+                            guard
+                                let name = station.title ?? station.popular_title ?? station.short_title, !name.isEmpty,
+                                let code = station.code ?? station.codes?.yandex_code, !code.isEmpty
+                            else { return nil }
+                            
+                            return CityStation(name: name, code: code)
+                        }
+                        guard !stations.isEmpty else { return nil }
+                        return City(name: cityName, stations: stations)
                     }
                 }
             }
-        }
+        
         
         return cities
     }
