@@ -7,9 +7,6 @@
 
 import SwiftUI
 
-
-import SwiftUI
-
 struct CarriersRowView: View {
     // MARK: - Properties
     let carrier: CarrierInfo
